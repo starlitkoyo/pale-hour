@@ -579,3 +579,6 @@ body[data-font="b"] h1, body[data-font="b"] h2, body[data-font="b"] h3, body[dat
 .paper,.lmap,.spread,.on-day,.tier--private{--ink-soft:#36424F}
 .paper :where(p,td,li,dd),.on-day :where(p,li,dd,.soft),.lmap td,.bpage{font-weight:400}
 .paper .kicker,.tier--private .kicker{color:#6F5426}
+/* スマホ確認で直した（2026-12-15）：夜の金色をもう一段明るく・空の切り替わりにかかる小さい文字に光の縁取り */
+:root{--gold:#E4D3AA}
+.qotn__theme,.qotn .en,.qotn__aside,.on-day .qotn__theme{text-shadow:0 0 10px rgba(251,249,244,.95),0 0 2px rgba(251,249,244,.9)}
