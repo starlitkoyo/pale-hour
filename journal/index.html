@@ -2,83 +2,96 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Journal｜Pale Hour</title>
 <meta name="description" content="迷ったときに読み返すエッセイ。">
-<meta name="theme-color" content="#EDF3F7">
 <link rel="canonical" href="https://pale-hour.com/journal/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pale Hour">
 <meta property="og:title" content="Journal｜Pale Hour">
 <meta property="og:description" content="迷ったときに読み返すエッセイ。">
 <meta property="og:url" content="https://pale-hour.com/journal/">
-<meta property="og:image" content="https://pale-hour.com/assets/v2/img/hero-dawn.jpg">
+<meta property="og:image" content="https://pale-hour.com/assets/v3/img/hero-dawn.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JX694XHFT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3JX694XHFT');</script>
-<link rel="icon" href="../assets/v2/img/favicon-night.svg" type="image/svg+xml">
-<link rel="icon" href="../assets/v2/img/favicon-night-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="../assets/v2/img/apple-touch-icon-night.png">
+<meta name="theme-color" content="#070B16">
+<link rel="icon" href="/assets/v3/img/favicon-night.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/v3/img/apple-touch-icon-night.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v2/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/v3/css/ph.css?v=1797282249">
 </head>
-<body data-mode="prod">
+<body data-world="journal" data-font="c" data-mode="prod">
 <a class="skip" href="#main">本文へ移動</a>
-<header class="site-header">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="hd">
   <div class="wrap">
-    <a class="brand" href="../" aria-label="Pale Hour トップへ"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Pale Hour</span></a>
+    <a class="brand" href="/" aria-label="Pale Hour トップへ"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Pale Hour</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="メインメニュー">
-      <a href="../themes/">テーマ</a>
-      <a href="../program/">講座と料金</a>
-      <a href="../journal/" aria-current="page">Journal</a>
-      <a href="../about/">About</a>
-      <a href="../faq/">FAQ</a>
-      <a class="btn btn--primary" href="../trial/">ひとつの問いを試す</a>
+      <a href="/method/">Method</a>
+      <a href="/salon/">Salon</a>
+      <a href="/programs/">Programs</a>
+      <a href="/collection/">Collection</a>
+      <a href="/journal/" aria-current="page">Journal</a>
+      <a href="/about/">About</a>
+      <a class="pill" href="/diagnosis/#quiz" rel="noopener">無料診断</a>
+      <svg class="moon-progress" aria-hidden="true"></svg>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="page-hero">
+<section class="phero">
   <div class="wrap">
-    <p class="crumb"><a href="../">Home</a> / Journal</p>
-    <span class="eyebrow">Journal</span>
+    <p class="crumb"><a href="/">Home</a> / Journal</p>
+    <p class="phero__en">Journal</p>
     <h1>迷ったときに、読み返すもの。</h1>
-    <p class="lead">恋愛、仕事、生き方について。答えではなく、考えるための問いを置いておきます。</p>
+    <p class="lede">恋愛と、仕事と、生き方について。答えを書くより、考えるための問いを置いておく場所にしています。</p>
   </div>
 </section>
-
-<section class="section" style="padding-top:clamp(32px,5vw,56px)">
-  <div class="wrap narrow">
-    <ul class="journal-list">
-      <li><a href="/journal/reply-night/"><span class="tag">Love</span><span class="t">返信が来ない夜に、自分へ戻るために</span><span class="note">読む</span></a></li>
-      <li><a href="/journal/being-liked/"><span class="tag">Love</span><span class="t">彼に嫌われないことより、大切にしたいこと</span><span class="note">読む</span></a></li>
-      <li><a href="/journal/losing-yourself/"><span class="tag">Life</span><span class="t">恋愛で自分を見失うのは、弱いからではない</span><span class="note">読む</span></a></li>
-      <li><a href="/journal/boundaries/"><span class="tag">Life</span><span class="t">境界線を持つということ</span><span class="note">読む</span></a></li>
-      <li><a href="/journal/love-and-career/"><span class="tag">Work</span><span class="t">恋愛の先にある、私のキャリア</span><span class="note">読む</span></a></li>
-    </ul>
+<section class="leaf">
+  <div class="wrap">
+    <div class="paper" style="max-width:900px">
+      <ul class="journal-list">
+        <li><a href="/journal/reply-night/"><span class="tag">Love</span><span class="t">返信が来ない夜に、自分へ戻るために</span><span class="note">読む</span></a></li>
+        <li><a href="/journal/being-liked/"><span class="tag">Love</span><span class="t">彼に嫌われないことより、大切にしたいこと</span><span class="note">読む</span></a></li>
+        <li><a href="/journal/losing-yourself/"><span class="tag">Life</span><span class="t">恋愛で自分を見失うのは、弱いからではない</span><span class="note">読む</span></a></li>
+        <li><a href="/journal/boundaries/"><span class="tag">Life</span><span class="t">境界線を持つということ</span><span class="note">読む</span></a></li>
+        <li><a href="/journal/love-and-career/"><span class="tag">Work</span><span class="t">恋愛の先にある、私のキャリア</span><span class="note">読む</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 </main>
-<footer class="site-footer">
+<footer class="ft">
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="../"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Pale Hour</span></a>
-        <p>迷ったとき、自分の言葉で選べるように。</p>
+    <p class="ft__big">Pale Hour</p>
+    <div class="ft__grid">
+      <div>
+        <p style="color:var(--on-night)">彼中心の夜から、私中心の朝へ。</p>
+        <div class="tonight mt-m"><svg id="tonightMoon" data-moon="0.5" aria-hidden="true"></svg><span id="tonightLabel">今夜の月</span></div>
       </div>
       <div>
         <h2>Menu</h2>
         <ul>
-          <li><a href="../trial/">ひとつの問いを試す</a></li>
-          <li><a href="../themes/">テーマ</a></li>
-          <li><a href="../program/">講座と料金</a></li>
-          <li><a href="../journal/">Journal</a></li>
-          <li><a href="../about/">About</a></li>
-          <li><a href="../faq/">FAQ</a></li>
-          <li><a href="../contact/">ご相談・お問い合わせ</a></li>
+          <li><a href="/diagnosis/#quiz">恋愛フェーズ診断</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/salon/">The Pale Salon</a></li>
+          <li><a href="/programs/">Programs</a></li>
+          <li><a href="/collection/">Collection</a></li>
+          <li><a href="/journal/">Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about/">Pale Hourについて</a></li>
+          <li><a href="/faq/">よくあるご質問</a></li>
+          <li><a href="/contact/">ご相談・お問い合わせ</a></li>
+          <li><a href="/privacy/">プライバシーポリシー</a></li>
+          <li><a href="/legal/">特定商取引法に基づく表記</a></li>
         </ul>
       </div>
       <div>
@@ -88,17 +101,12 @@
           <li><a href="https://www.threads.com/@shiromomo_renai_mind" rel="noopener">Threads</a></li>
           <li><a href="https://note.com/shirmo_milan" rel="noopener">note</a></li>
         </ul>
-        <h2 class="mt-m">Policy</h2>
-        <ul>
-          <li><a href="/privacy/">プライバシーポリシー</a></li>
-          <li><a href="/legal/">特定商取引法に基づく表記</a></li>
-        </ul>
       </div>
     </div>
-    <p class="copy">&copy; Pale Hour</p>
+    <div class="ft__copy"><span>&copy; Pale Hour</span><span class="en">a school of thought for women</span></div>
   </div>
 </footer>
-<script src="../assets/v2/js/site.js"></script>
+<script src="/assets/v3/js/ph.js?v=1797282249"></script>
 
 </body>
 </html>

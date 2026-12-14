@@ -2,230 +2,432 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pale Hour｜迷ったとき、自分の言葉で選べるように。</title>
-<meta name="description" content="恋愛、仕事、生き方。大事な選択を保留にしている女性のための、自分の判断基準をつくる場所。">
-<meta name="theme-color" content="#EDF3F7">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pale Hour｜彼中心の夜から、私中心の朝へ。</title>
+<meta name="description" content="恋愛を入り口に、自分の価値観と人生の考え方を育てる、女性のための思考の学校。">
 <link rel="canonical" href="https://pale-hour.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Pale Hour">
-<meta property="og:title" content="Pale Hour｜迷ったとき、自分の言葉で選べるように。">
-<meta property="og:description" content="恋愛、仕事、生き方。大事な選択を保留にしている女性のための、自分の判断基準をつくる場所。">
+<meta property="og:title" content="Pale Hour｜彼中心の夜から、私中心の朝へ。">
+<meta property="og:description" content="恋愛を入り口に、自分の価値観と人生の考え方を育てる、女性のための思考の学校。">
 <meta property="og:url" content="https://pale-hour.com/">
-<meta property="og:image" content="https://pale-hour.com/assets/v2/img/hero-dawn.jpg">
+<meta property="og:image" content="https://pale-hour.com/assets/v3/img/hero-dawn.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JX694XHFT"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3JX694XHFT');</script>
-<link rel="icon" href="assets/v2/img/favicon-night.svg" type="image/svg+xml">
-<link rel="icon" href="assets/v2/img/favicon-night-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="assets/v2/img/apple-touch-icon-night.png">
+<meta name="theme-color" content="#070B16">
+<link rel="icon" href="/assets/v3/img/favicon-night.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/v3/img/apple-touch-icon-night.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2/css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/v3/css/ph.css?v=1797282249">
 </head>
-<body data-mode="prod">
+<body data-world="home" data-font="c" data-mode="prod">
 <a class="skip" href="#main">本文へ移動</a>
-<header class="site-header">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<header class="hd">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Pale Hour トップへ"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Pale Hour</span></a>
+    <a class="brand" href="/" aria-label="Pale Hour トップへ"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Pale Hour</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="メインメニュー">
-      <a href="themes/">テーマ</a>
-      <a href="program/">講座と料金</a>
-      <a href="journal/">Journal</a>
-      <a href="about/">About</a>
-      <a href="faq/">FAQ</a>
-      <a class="btn btn--primary" href="trial/">ひとつの問いを試す</a>
+      <a href="/method/">Method</a>
+      <a href="/salon/">Salon</a>
+      <a href="/programs/">Programs</a>
+      <a href="/collection/">Collection</a>
+      <a href="/journal/">Journal</a>
+      <a href="/about/">About</a>
+      <a class="pill" href="/diagnosis/#quiz" rel="noopener">無料診断</a>
+      <svg class="moon-progress" aria-hidden="true"></svg>
     </nav>
   </div>
 </header>
 <main id="main">
+<!-- 01 Hero -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__bg" role="img" aria-label="夜明け前の、霧のかかった静かな海"></div>
-  <div class="wrap">
-    <p class="hero__promise">迷ったとき、自分の言葉で選べるように。</p>
-    <h1 id="hero-title">彼と暮らすために、<br>今の仕事を手放す？</h1>
-    <p class="hero__q">その問いに答える前に、あなたがどんな毎日を守りたいのか。<br>それを言葉にするところから、一緒に考えます。</p>
-    <div class="btns">
-      <a class="btn btn--light" href="trial/">ひとつの問いを試す</a>
-      <a class="btn btn--line" href="program/">講座を見る</a>
+  <div class="hero__title">
+    <span class="hero__brand fade-in">Pale Hour — a school of thought for women</span>
+    <h1 id="hero-title"><span class="reveal-line"><span>彼中心の夜から、</span></span><span class="reveal-line"><span>私中心の朝へ。</span></span></h1>
+    <p class="hero__sub fade-in" style="animation-delay:.9s">恋の迷いから、自分を知る。<br>ちがう考えに触れて、世界を広げる。<br>そして、自分の言葉で人生を選ぶ。</p>
+    <div class="btns fade-in" style="animation-delay:1.3s">
+      <a class="btn btn--solid" href="/diagnosis/#quiz" rel="noopener">無料の恋愛フェーズ診断<span class="arw"></span></a>
+      <a class="btn" href="/programs/">プログラムを見る</a>
     </div>
-    <p class="hero__for">恋愛、仕事、家族のこと。大事な選択を保留にしている人へ。</p>
+  </div>
+  <div class="hero__drop fade-in" style="animation-delay:.3s">
+    <canvas id="drop" role="img" aria-label="夜空を閉じ込めたガラスの雫。押すと水面に波紋が広がります"></canvas>
+  </div>
+  <p class="hero__vert vert fade-in" style="animation-delay:1.6s" aria-hidden="true">女性のための、思考の学校</p>
+  <div class="hero__foot fade-in" style="animation-delay:2s">
+    <span class="scroll-cue"><i></i><span class="en">scroll until morning</span></span>
+    <span class="caps">Question · Perspective · Dialogue · Philosophy · Practice</span>
   </div>
 </section>
 
-<section class="section" aria-labelledby="themes-title">
+<!-- 02 恋愛の悩み -->
+<section class="chapter" aria-labelledby="worry-title">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Themes</span>
-      <h2 id="themes-title">いま、保留にしている選択はどれですか。</h2>
-      <p class="lead">テーマが違っても、選び方は同じです。自分の言葉で、自分の基準を書くところから始めます。</p>
-    </div>
-    <div class="themes">
-      <a class="theme-row" href="themes/love/">
-        <span class="theme-row__name">Love<small>恋愛・パートナーシップ</small></span>
-        <span class="theme-row__q">この関係を続けるために、何を話し合いたい？</span>
-        <span class="theme-row__arrow"><span class="status status--open">受付中</span></span>
-      </a>
-      <a class="theme-row" href="themes/work/">
-        <span class="theme-row__name">Work<small>仕事・キャリア</small></span>
-        <span class="theme-row__q">収入が増えても、引き受けたくない仕事は？</span>
-        <span class="theme-row__arrow"><span class="status">無料体験・記事</span></span>
-      </a>
-      <a class="theme-row" href="themes/life/">
-        <span class="theme-row__name">Life<small>生き方・人間関係</small></span>
-        <span class="theme-row__q">家族の期待と自分の希望が違うとき、何を優先する？</span>
-        <span class="theme-row__arrow"><span class="status">無料体験・記事</span></span>
-      </a>
-    </div>
+    <p class="sec-no"><b>02</b><i></i>Tonight</p>
+    <h2 id="worry-title" class="display" style="max-width:13em">こんな夜を、何度も過ごしていませんか。</h2>
+    <ol class="worries">
+      <li data-rv><span class="n">i.</span><span class="t">既読のまま3時間。そのあいだ、何も手につかない。</span><span class="k">返信</span></li>
+      <li data-rv><span class="n">ii.</span><span class="t">会えば楽しい。でも、この人でいいのかは分からない。</span><span class="k">見極め</span></li>
+      <li data-rv><span class="n">iii.</span><span class="t">彼の転勤が決まった。ついていくか、今の仕事を続けるか。</span><span class="k">仕事と恋</span></li>
+      <li data-rv><span class="n">iv.</span><span class="t">結婚の話を切り出したら、終わってしまう気がする。</span><span class="k">結婚</span></li>
+      <li data-rv><span class="n">v.</span><span class="t">相手に年収を求めるのは、悪いことなのか分からない。</span><span class="k">お金</span></li>
+      <li data-rv><span class="n">vi.</span><span class="t">恋愛のたびに、自分がどんどん小さくなる。</span><span class="k">自分</span></li>
+    </ol>
   </div>
 </section>
 
-<section class="section section--mist" aria-labelledby="method-title">
+<!-- 03 診断 -->
+<section class="chapter" style="padding-top:0" aria-labelledby="diag-title">
   <div class="wrap">
-    <div class="split split--top">
+    <div class="glass diag">
       <div>
-        <span class="eyebrow">Method</span>
-        <h2 id="method-title">出す、名づける、<br>基準を作る、決める。</h2>
-        <p class="lead mt-s">4つの段階は、どれも「書く」か「話す」で進みます。<br>頭の中で考え続けるのをやめて、紙の上で比べられるようにします。</p>
-        <ul class="list-dash mt-m">
-          <li>迷っていることを全部書き出して、いま扱う問いを1つにする</li>
-          <li>事実と解釈と願いを分けて、くり返す考え方の癖に名前をつける</li>
-          <li>大事なものが両立しない場面で、譲れない条件を1行にする</li>
-          <li>その条件で選び、次に見直す日を決める</li>
-        </ul>
+        <p class="sec-no" style="color:var(--on-night-soft)"><b>03</b><i></i>Free diagnosis</p>
+        <h2 id="diag-title" style="font-size:clamp(1.5rem,3vw,2.4rem); color:#fff">まずは、今いる場所を知る。</h2>
+        <p class="mt-s soft">6つの質問に答えると、今の恋愛が5つの段階のどこにあるかが分かります。医学的な診断ではなく、自分を見るための手がかりです。</p>
+        <div class="diag__meta"><div><b>6</b>questions</div><div><b>1</b>minute</div><div><b>0</b>yen</div></div>
+        <div class="btns mt-m"><a class="btn btn--solid" href="/diagnosis/#quiz" rel="noopener">診断をはじめる<span class="arw"></span></a></div>
       </div>
-      <figure class="notebook" aria-label="4ステップの記入例">
-        <p class="notebook__label">架空の記入例</p>
-        <p class="notebook__q">彼の転勤が決まった。ついていくか、今の仕事を続けるか。</p>
-        <ol class="steps">
-          <li class="step">
-            <p class="step__head"><span class="en">01</span>出す</p>
-            <div><p class="step__do">迷っていることを全部書く</p><p class="step__ex">一緒に暮らしたい。今の仕事も好き。返事は来月末まで。</p></div>
-          </li>
-          <li class="step">
-            <p class="step__head"><span class="en">02</span>名づける</p>
-            <div><p class="step__do">くり返す癖に名前をつける</p><p class="step__ex">「彼の予定が決まるまで、自分の予定を決めない癖」</p></div>
-          </li>
-          <li class="step">
-            <p class="step__head"><span class="en">03</span>基準を作る</p>
-            <div><p class="step__do">譲れない条件を1行にする</p><p class="step__ex">週3日以上、今の仕事を続けられること。</p></div>
-          </li>
-          <li class="step">
-            <p class="step__head"><span class="en">04</span>決める</p>
-            <div><p class="step__do">選んで、見直す日を決める</p><p class="step__ex">2月末までに在宅勤務の可否を会社に確認する。できるならついていく。</p></div>
-          </li>
-        </ol>
-      </figure>
+      <div aria-hidden="true">
+        <p class="caps" style="color:var(--gold)">Question 1 / 6</p>
+        <p class="diag__q mt-s">気になる人や彼から、返信がなかなか来ないとき。一番近いのは。</p>
+        <div class="diag__opts"><span>何度もアプリやLINEを開いて、返信を確認してしまう</span><span>「嫌われたのかも」と考え続けてしまう</span><span>気になるけど、自分の予定で気を紛らわせようとする</span><span>返信は返信として受け止め、自分の時間を過ごせる</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="deliver-title">
+<!-- 04 Beyond Love -->
+<section class="chapter" aria-labelledby="beyond-title">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">What you keep</span>
-      <h2 id="deliver-title">3か月の講座で、手元に残るもの。</h2>
-      <p class="lead">「少し分かった気がする」では終わらせません。1つの選択を、実際にします。</p>
+    <p class="sec-no"><b>04</b><i></i>Beyond love</p>
+    <div class="grid12">
+      <h2 id="beyond-title" class="display" style="grid-column:1 / span 9">恋愛の悩みは、<br>たいてい恋愛だけの話ではない。</h2>
+      <p class="lede soft" style="grid-column:6 / span 7; margin-top:28px">返信を待つ時間の奥には、自分の価値を何で決めているかという問いがあります。転勤の話の奥には、愛情と仕事のどちらを先にするかという問いが。Pale Hourでは、恋愛の悩みを入り口に、その奥の問いまで一緒に降りていきます。</p>
     </div>
-    <div class="deliver">
-      <div>
-        <h3>あなたの判断基準</h3>
-        <p>自分の取扱説明書の第2部。いまの選択に当てる基準と「ここを越えたら終わり」の線を、あなたの言葉で書いたもの。</p>
+    <div class="beyond">
+      <div class="bl" data-rv>
+        <div class="bl__art"><svg viewBox="0 0 800 560" role="img" aria-label="夜の海に浮かぶ、重なり合う二つの月と水面の反射">
+<defs>
+<linearGradient id="lvSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1020"/><stop offset=".55" stop-color="#26304E"/><stop offset=".64" stop-color="#7A6378"/><stop offset=".645" stop-color="#E9C6C0"/><stop offset=".66" stop-color="#3B3550"/><stop offset="1" stop-color="#090D1A"/></linearGradient>
+<radialGradient id="lvA" cx=".42" cy=".4" r=".6"><stop offset="0" stop-color="#FBF1EA"/><stop offset=".7" stop-color="#E9C6C0"/><stop offset="1" stop-color="#C79A9A"/></radialGradient>
+<radialGradient id="lvB" cx=".6" cy=".4" r=".6"><stop offset="0" stop-color="#EEF4FA"/><stop offset=".7" stop-color="#B9CCE0"/><stop offset="1" stop-color="#7F98B8"/></radialGradient>
+<radialGradient id="lvHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#F3DCD4" stop-opacity=".35"/><stop offset="1" stop-color="#F3DCD4" stop-opacity="0"/></radialGradient>
+<clipPath id="lvClip"><circle cx="440" cy="220" r="92"/></clipPath>
+<filter id="lvBlur"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+<rect width="800" height="560" fill="url(#lvSky)"/>
+<g fill="#fff"><circle cx="90" cy="70" r="1.2" opacity=".8"/><circle cx="180" cy="140" r=".8" opacity=".6"/><circle cx="660" cy="60" r="1.1" opacity=".8"/><circle cx="720" cy="170" r=".7" opacity=".5"/><circle cx="560" cy="110" r=".8" opacity=".6"/><circle cx="250" cy="40" r="1" opacity=".7"/><circle cx="130" cy="250" r=".7" opacity=".5"/><circle cx="700" cy="280" r=".8" opacity=".5"/></g>
+<circle cx="400" cy="220" r="230" fill="url(#lvHalo)"/>
+<circle cx="350" cy="220" r="92" fill="url(#lvA)"/>
+<circle cx="440" cy="220" r="92" fill="url(#lvB)" opacity=".92"/>
+<circle cx="350" cy="220" r="92" fill="#FFF7F2" opacity=".55" clip-path="url(#lvClip)"/>
+<g opacity=".6" filter="url(#lvBlur)">
+<rect x="300" y="372" width="120" height="2" fill="#E9C6C0"/><rect x="380" y="372" width="120" height="2" fill="#B9CCE0"/>
+<rect x="312" y="388" width="96" height="2" fill="#E9C6C0" opacity=".8"/><rect x="392" y="390" width="100" height="2" fill="#B9CCE0" opacity=".8"/>
+<rect x="326" y="410" width="70" height="2" fill="#E9C6C0" opacity=".6"/><rect x="410" y="414" width="72" height="2" fill="#B9CCE0" opacity=".6"/>
+<rect x="340" y="440" width="46" height="2" fill="#E9C6C0" opacity=".45"/><rect x="420" y="446" width="44" height="2" fill="#B9CCE0" opacity=".45"/>
+<rect x="352" y="478" width="26" height="2" fill="#E9C6C0" opacity=".3"/><rect x="428" y="486" width="24" height="2" fill="#B9CCE0" opacity=".3"/>
+</g>
+<line x1="0" y1="361" x2="800" y2="361" stroke="#F6E4DC" stroke-opacity=".6"/>
+</svg></div>
+        <div class="bl__txt">
+          <p class="bl__from">彼から返信が来ない</p><span class="bl__arrow"></span>
+          <p class="bl__to">私は、自分の価値を何で判断しているのか。</p>
+          <p class="bl__note">返信の速さで一日の気分が決まるなら、価値の物差しを相手に預けているのかもしれません。</p>
+        </div>
       </div>
-      <div>
-        <h3>決断レポート</h3>
-        <p>最後のセッションで決めた内容と、その理由。7日以内にPDFでお渡しします。</p>
+      <div class="bl" data-rv>
+        <div class="bl__art"><svg viewBox="0 0 600 760" role="img" aria-label="夜明けの空に並ぶ細い柱と、地平から昇る半分の太陽">
+<defs>
+<linearGradient id="wkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2540"/><stop offset=".45" stop-color="#4E5D7E"/><stop offset=".68" stop-color="#D9C3A0"/><stop offset=".7" stop-color="#F3E6CC"/><stop offset=".71" stop-color="#2A3550"/><stop offset="1" stop-color="#121A2E"/></linearGradient>
+<radialGradient id="wkSun" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset=".5" stop-color="#EBD3A4"/><stop offset="1" stop-color="#C9A876"/></radialGradient>
+<linearGradient id="wkCol" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="532"><stop offset="0" stop-color="#C9B48A" stop-opacity="0"/><stop offset=".5" stop-color="#C9B48A" stop-opacity=".7"/><stop offset="1" stop-color="#F3E6CC"/></linearGradient>
+</defs>
+<rect width="600" height="760" fill="url(#wkSky)"/>
+<path d="M170 532 A130 130 0 0 1 430 532 Z" fill="url(#wkSun)"/>
+<g stroke="url(#wkCol)" stroke-width="1.2">
+<line x1="120" y1="120" x2="120" y2="532"/><line x1="170" y1="190" x2="170" y2="532"/><line x1="220" y1="90" x2="220" y2="532"/>
+<line x1="380" y1="90" x2="380" y2="532"/><line x1="430" y1="190" x2="430" y2="532"/><line x1="480" y1="120" x2="480" y2="532"/>
+</g>
+<g fill="none" stroke="#F3E6CC" stroke-opacity=".55">
+<path d="M220 90 A80 80 0 0 1 380 90"/><path d="M170 190 A130 130 0 0 1 430 190" stroke-opacity=".3"/>
+<rect x="268" y="230" width="64" height="120" rx="32" stroke-opacity=".5"/>
+</g>
+<line x1="0" y1="532.5" x2="600" y2="532.5" stroke="#FFF4E0" stroke-opacity=".8"/>
+<g fill="#F3E6CC"><rect x="230" y="548" width="140" height="1.5" opacity=".7"/><rect x="250" y="566" width="100" height="1.5" opacity=".5"/><rect x="270" y="590" width="60" height="1.5" opacity=".35"/><rect x="286" y="622" width="28" height="1.5" opacity=".25"/></g>
+<g fill="#fff"><circle cx="60" cy="60" r="1" opacity=".7"/><circle cx="530" cy="50" r="1.1" opacity=".7"/><circle cx="300" cy="40" r=".8" opacity=".6"/></g>
+</svg></div>
+        <div class="bl__txt">
+          <p class="bl__from">彼の転勤についていくべき？</p><span class="bl__arrow"></span>
+          <p class="bl__to">愛情と仕事、どちらを先に置くのか。<br>それは、ずっと同じ順番か。</p>
+          <p class="bl__note">ついていくか残るかの前に、5年後の自分がどちらを悔やむかを考えます。</p>
+        </div>
       </div>
-      <div>
-        <h3>録画6本</h3>
-        <p>次に迷ったとき、同じ順番でもう一度考えられるように。講座が終わったあとも見返せます。</p>
+      <div class="bl" data-rv>
+        <div class="bl__art"><svg viewBox="0 0 900 520" role="img" aria-label="朝の海に一滴が落ちて、波紋が静かに広がる">
+<defs>
+<linearGradient id="lfSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DB8D0"/><stop offset=".5" stop-color="#DCE8EF"/><stop offset=".56" stop-color="#F7F0E4"/><stop offset=".565" stop-color="#C9DDD8"/><stop offset="1" stop-color="#6F8FA6"/></linearGradient>
+<radialGradient id="lfDrop" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#CFE5E0"/><stop offset="1" stop-color="#7FA3B2"/></radialGradient>
+</defs>
+<rect width="900" height="520" fill="url(#lfSky)"/>
+<g fill="none" stroke="#FFFFFF">
+<ellipse cx="450" cy="400" rx="40" ry="7" stroke-opacity=".9"/>
+<ellipse cx="450" cy="400" rx="110" ry="19" stroke-opacity=".6"/>
+<ellipse cx="450" cy="400" rx="200" ry="34" stroke-opacity=".4"/>
+<ellipse cx="450" cy="400" rx="320" ry="54" stroke-opacity=".22"/>
+<ellipse cx="450" cy="400" rx="460" ry="78" stroke-opacity=".12"/>
+</g>
+<path d="M450 250 C 462 278 474 296 474 312 A24 24 0 0 1 426 312 C 426 296 438 278 450 250 Z" fill="url(#lfDrop)" stroke="#fff" stroke-opacity=".8"/>
+<ellipse cx="441" cy="306" rx="4" ry="9" fill="#fff" opacity=".8" transform="rotate(20 441 306)"/>
+<line x1="0" y1="291.5" x2="900" y2="291.5" stroke="#fff" stroke-opacity=".8"/>
+<circle cx="700" cy="120" r="30" fill="#FFFFFF" opacity=".55"/>
+</svg></div>
+        <div class="bl__txt">
+          <p class="bl__from">結婚相手に年収を求めるのは悪いこと？</p><span class="bl__arrow"></span>
+          <p class="bl__to">お金と幸福は、私の中でどうつながっているのか。</p>
+          <p class="bl__note">求めていいかどうかより先に、自分が経済的にどこまで自立していたいのかを言葉にします。</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section--mist" aria-labelledby="price-title">
+<!-- 05 Founder -->
+<section class="chapter" aria-labelledby="founder-title">
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Price</span>
-      <h2 id="price-title">試す、絞る、決め切る。</h2>
-      <p class="lead">どこで止めても構いません。講座は、個別相談のあとにご案内します。</p>
-    </div>
-    <div class="ladder">
-      <div class="rung">
-        <span class="rung__no">01</span>
-        <h3>ひとつの問いを試す</h3>
-        <p class="rung__price">無料<small>登録不要・約3分</small></p>
-        <p>架空の場面で、自分ならどうするかを選び、選ぶための条件を一文にします。恋愛の方は、6問の恋愛フェーズ診断もあります。</p>
-        <span class="rung__spacer"></span>
-        <a class="btn btn--ghost" href="trial/">試してみる</a>
-      </div>
-      <div class="rung">
-        <span class="rung__no">02</span>
-        <h3>個別相談</h3>
-        <p class="rung__price">10,000円<small>60分・オンライン</small></p>
-        <p>決められずにいることを全部出して、いちばん先に決めることを1つに絞ります。「◯月◯日までに、AかBか」の1文にして終わります。</p>
-        <span class="rung__spacer"></span>
-        <a class="btn btn--ghost" href="contact/#consult">相談を申し込む</a>
-      </div>
-      <div class="rung">
-        <span class="rung__no">03</span>
-        <h3>3か月の講座</h3>
-        <p class="rung__price">150,000円〜<small>Pale Note／Pale Book</small></p>
-        <p>隔週の録画と提出で、判断基準を作り、その基準で実際に決めます。自分で書くか、私が読んで書くかを選べます。</p>
-        <span class="rung__spacer"></span>
-        <a class="btn btn--ghost" href="program/">講座を見る</a>
+    <p class="sec-no"><svg data-moon="0.1" aria-hidden="true"></svg><b>05</b><i></i>Founder's philosophy</p>
+    <h2 id="founder-title" class="sr">創業者の思想</h2>
+    <div class="founder">
+      <p class="founder__quote" data-rv>自分と違う考えの人と話すと、<br>最初は反発する。<br>でも話し終わるころには、<br>自分の考えの輪郭が、<br>前よりはっきりしている。</p>
+      <div class="founder__body" data-rv=".15">
+        <p>19歳のとき、ずっと信頼していた人に、私以外に恋人が4人いたと知りました。見抜けなかった理由を考えていくと、相手より先に、私は自分のことを知らなかったのだと分かりました。</p>
+        <p>それから恋愛の本を読み、人の心や生き方について考えるのが好きになりました。世間の当たり前を一度疑ってみること。ちがう意見の中から、自分になかった見方を拾うこと。Pale Hourは、その時間を恋愛に迷っている女性と一緒に持つために作りました。</p>
+        <p class="founder__sign">— shiromomo, founder</p>
+        <p class="mt-m"><a class="textlink" href="/about/">Pale Hourについて</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="faq-title">
-  <div class="wrap narrow">
-    <div class="section-head">
-      <span class="eyebrow">FAQ</span>
-      <h2 id="faq-title">よくあるご質問</h2>
+<!-- 06 Method -->
+<section class="chapter" aria-labelledby="method-title">
+  <div class="wrap">
+    <p class="sec-no"><b>06</b><i></i>Our method</p>
+    <div class="grid12">
+      <h2 id="method-title" class="display" style="grid-column:1 / span 8">月が満ちていくように、<br>5つの段階で考える。</h2>
+      <p class="lede soft" style="grid-column:1 / span 6; margin-top:28px">問いを立てて、いくつもの角度から眺めて、人と話して、自分の考えを言葉にして、実際の選択で試す。答えを教わるのではなく、考える順番を身につけます。</p>
     </div>
-    <div class="faq">
-      <details><summary>決めてもらえますか？</summary><div>いいえ。私は決めません。言われて決めたことは、うまくいかなかったとき、言った人のせいにできてしまいます。私がするのは、問いを出すこと、読むこと、書くことです。</div></details>
-      <details><summary>恋愛以外の悩みでも相談できますか？</summary><div>はい。転職や独立、家族のことなど、扱う選択が変わっても、作る基準の形は同じです。いま講座の募集をしているのは恋愛のテーマで、仕事と生き方のテーマは無料体験と記事から始めています。</div></details>
-      <details><summary>占いやスピリチュアルは使いますか？</summary><div>使いません。生年月日も霊感も使いません。医療行為や心理療法でもありません。</div></details>
-      <details><summary>顔を出したり、人前で話したりする必要はありますか？</summary><div>ありません。講座は録画とワークが中心です。お話しする回は、1対1のビデオ通話で行います。</div></details>
-    </div>
-    <p class="mt-m"><a class="textlink" href="faq/">ほかのご質問を見る</a></p>
+    <ol class="phases phases5 mt-l">
+      <li class="phase"><svg data-moon="0.03" aria-hidden="true"></svg><span class="phase__no">01</span><span class="phase__en">Question</span><h3>問い</h3><p>恋愛の悩みから、自分の中の当たり前を問い直す。</p></li>
+      <li class="phase"><svg data-moon="0.15" aria-hidden="true"></svg><span class="phase__no">02</span><span class="phase__en">Perspective</span><h3>視点</h3><p>心理学、哲学、社会の背景から、同じ出来事を別の角度で見る。</p></li>
+      <li class="phase"><svg data-moon="0.26" aria-hidden="true"></svg><span class="phase__no">03</span><span class="phase__en">Dialogue</span><h3>対話</h3><p>ちがう価値観の人と話して、自分になかった視点を得る。</p></li>
+      <li class="phase"><svg data-moon="0.38" aria-hidden="true"></svg><span class="phase__no">04</span><span class="phase__en">Philosophy</span><h3>思想</h3><p>自分にとっての愛、幸福、成功、自由、豊かさを言葉にする。</p></li>
+      <li class="phase"><svg data-moon="0.5" aria-hidden="true"></svg><span class="phase__no">05</span><span class="phase__en">Practice</span><h3>実践</h3><p>自分の価値観を実際の選択に当てて、振り返る。</p></li>
+    </ol>
+    <p class="mt-l"><a class="textlink" href="/method/">12本の講義の中身を見る</a></p>
   </div>
 </section>
 
-<section class="section cta-band" aria-labelledby="cta-title">
-  <div class="wrap narrow">
-    <h2 id="cta-title">答えを出す前に、ひとつの問いから。</h2>
-    <p>登録不要・約3分。書いた文や選んだ答えは、送信も保存もされません。</p>
-    <div class="btns">
-      <a class="btn btn--light" href="trial/">ひとつの問いを試す</a>
-      <a class="btn btn--line" href="program/">講座を見る</a>
+<!-- 07 The Pale Salon -->
+<section class="chapter" aria-labelledby="salon-title">
+  <div class="wrap">
+    <div class="salon">
+      <div class="salon__head">
+        <p class="sec-no"><b>07</b><i></i>The Pale Salon</p>
+        <h2 id="salon-title" class="display" style="font-size:clamp(1.9rem,4.4vw,3.6rem)">ひとつの問いに、<br>いくつもの人生がある。</h2>
+        <p class="mt-m soft">月に2回、ひとつの問いについて、ちがう価値観を持つ女性たちと話すオンラインのサロンです。私は進行役として、話が深くなる問いと、まだ出ていない視点を差し出します。自分の体験は話さなくても参加できます。</p>
+        <div class="facts"><div><b>2</b>回／月</div><div><b>90</b>分</div><div><b>12</b>名まで</div></div>
+        <p class="mt-m"><a class="textlink" href="/salon/">サロンについて詳しく</a></p>
+      </div>
+      <div class="salon__chat">
+        <div class="glass chat" data-rv>
+          <p class="chat__q"><small>Example — 架空の会話です</small>結婚相手に経済力を求めることは、悪いことか。</p>
+          <div class="msg"><span class="msg__who">A</span><p>求めていいと思う。子どもがほしいなら、お金の話は抜きにできないから。</p></div>
+          <div class="msg"><span class="msg__who">B</span><p>私は少し引っかかる。求めた分だけ、相手にも何か求められる気がして。対等じゃなくなるのが怖い。</p></div>
+          <div class="msg"><span class="msg__who">C</span><p>逆の立場で言ってみると、「求めない」は、自分が稼げる前提の人にしか言えないのかもしれない。</p></div>
+          <div class="msg msg--f"><span class="msg__who">P</span><p>AさんとBさんは、「経済力」を同じ意味で使っていますか。Aさんは暮らしの安定、Bさんは関係の中の力の差の話をしている気がします。</p></div>
+          <div class="msg"><span class="msg__who">B</span><p>……そうかも。お金そのものより、決める力が片方に寄るのが嫌なんだと思う。</p></div>
+          <p class="chat__last"><small>この日、Bさんが最後に書いた一行</small>私が怖かったのはお金ではなく、決める席を手放すことだった。</p>
+        </div>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- 08 Questions We Explore -->
+<section class="chapter on-day" id="tonight" aria-labelledby="qwe-title">
+  <div class="wrap">
+    <p class="sec-no"><b>08</b><i></i>Questions we explore</p>
+    <div class="qotn qotn--day">
+      <div class="qotn__label"><h2 id="qwe-title" class="display-en" style="color:var(--deep)">Question of the Night</h2></div>
+      <p class="qotn__q" id="qotnText" aria-live="polite"></p>
+      <div class="qotn__meta">
+        <span class="qotn__theme" id="qotnTheme"></span>
+        <button class="btn btn--ink" type="button" id="qotnAgain">別の問いを引く<span class="arw"></span></button>
+      </div>
+      <p class="qotn__aside"><span class="en" id="qotnDate"></span><br>来るたびに、サロンで扱う問いがひとつ出ます。頭の中で一度答えてから、下の一覧も眺めてみてください。</p>
+    </div>
+    <ul class="qlist">
+      <li><span>01</span>愛情と執着の境界線は、どこにあるのか</li>
+      <li><span>02</span>結婚相手に経済力を求めることは、悪いことか</li>
+      <li><span>03</span>好きという気持ちだけで、結婚できるのか</li>
+      <li><span>04</span>恋人のために夢を諦めることは、愛なのか</li>
+      <li><span>05</span>浮気を許すことは、弱さなのか</li>
+      <li><span>06</span>経済的自立は、恋愛に何をもたらすのか</li>
+      <li><span>07</span>幸せな人生と成功した人生は、同じなのか</li>
+      <li><span>08</span>人間の価値は、何によって決まるのか</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 09 Programs -->
+<section class="chapter on-day" aria-labelledby="prog-title">
+  <div class="wrap">
+    <p class="sec-no"><b>09</b><i></i>Programs</p>
+    <h2 id="prog-title" class="display" style="max-width:12em">ひとりで考える。人と話す。人生を形にする。</h2>
+    <div class="tiers">
+      <div class="tier" data-rv>
+        <p class="tier__name"><span class="en">Pale Study</span><span class="yen">50,000<small>円・買い切り</small></span></p>
+        <div class="tier__copy">恋愛を通して、自分を知る。<p>12本の動画講義とワークブックで、恋愛に出る思考の癖と価値観を、自分のペースで見ていきます。個別のやりとりはありません。</p></div>
+        <ul class="tier__inc"><li>動画講義 12本</li><li>オリジナルワークブック</li><li>ケーススタディ</li></ul>
+      </div>
+      <div class="tier" data-rv>
+        <p class="tier__name"><span class="en">Pale Academy</span><span class="yen">150,000<small>円・3か月</small></span></p>
+        <div class="tier__copy">対話を通して、世界を広げる。<p>Pale Studyに、The Pale Salon全6回が加わります。恋愛から、結婚、仕事、お金、自由、幸福へ。考える範囲を少しずつ広げます。</p></div>
+        <ul class="tier__inc"><li>Pale Studyの全内容</li><li>The Pale Salon 月2回・全6回</li><li>参加者同士の意見交換</li></ul>
+      </div>
+      <div class="tier tier--private" data-rv>
+        <p class="tier__name"><span class="en">Pale Private</span><span class="yen">500,000<small>円・3か月</small></span></p>
+        <div class="tier__copy">自分の人生を、自分の思想で描く。<p>Pale Academyに、個別セッション2回と、あなただけの人生哲学書・人生戦略マップが加わります。恋愛、結婚、仕事、お金、暮らしを一度に整理します。</p></div>
+        <ul class="tier__inc"><li>Pale Academyの全内容</li><li>個別セッション 60分×2回</li><li>個別質問 月2件まで</li><li>The Philosophy Book</li><li>The Life Strategy Map</li></ul>
+      </div>
+    </div>
+    <p class="mt-m"><a class="btn btn--ink" href="/programs/">3つのプログラムを比べる<span class="arw"></span></a></p>
+  </div>
+</section>
+
+<!-- 10 Exclusive Collection -->
+<section class="chapter on-day" aria-labelledby="coll-title">
+  <div class="wrap">
+    <div class="coll">
+      <div class="coll__book">
+        <div class="book3d" aria-hidden="true">
+          <div class="book3d__inner">
+            <span class="book3d__spine"></span>
+            <div class="book3d__cover">
+              <span class="book3d__t1 foil">The Philosophy<br>Book</span>
+              <svg class="book3d__orn" data-moon="0.38" style="color:#9AA6B3"></svg>
+              <span class="book3d__t2 foil">私の人生哲学</span>
+              <span class="book3d__name foil">MIO · 2027</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="coll__txt">
+        <p class="sec-no"><b>10</b><i></i>Exclusive collection</p>
+        <h2 id="coll-title" class="display" style="font-size:clamp(1.8rem,4vw,3.2rem)">世界に一冊だけの、<br>私の人生哲学書。</h2>
+        <p class="mt-m" style="color:var(--ink-soft)">Pale Privateの方には、3か月で書いた言葉をまとめた本（30〜40ページ）と、理想の暮らしを現実の選択に落とした人生戦略マップをお渡しします。書かれているのは、あなた自身の言葉です。</p>
+        <p class="mt-m"><a class="btn btn--ink" href="/collection/">見本の中身を見る<span class="arw"></span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Voice -->
+<section class="chapter on-day" aria-labelledby="voice-title">
+  <div class="wrap">
+    <p class="sec-no"><b>11</b><i></i>Voice</p>
+    <div class="paper voice" style="padding:clamp(28px,5vw,64px)">
+      <h2 id="voice-title" class="sr">受講者の声</h2>
+      <blockquote>受ける前は、彼から心無い言葉や扱いを受けても「私に価値がないから」と自分を責めてばかりで、今の自分の状況と向き合うことができませんでした。受けたあとは、客観的に今の自分と向き合えるように。前は見たくないことから目を背けたり、見たいことだけで判断したりしていたけれど、それがなくなって、自分らしく毎日を過ごせるようになりました。</blockquote>
+      <p class="voice__src">20代後半・会社員。2026年に行った、以前の恋愛サービスのモニターの感想です。今のプログラムの受講者の声ではありません。感じ方には個人差があります。</p>
+      <p class="voice__empty">Pale Academy・Pale Privateの受講者の声は、第1期が終わってから、ご本人の許可を得て載せます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Journal -->
+<section class="chapter on-day" aria-labelledby="journal-title">
+  <div class="wrap grid12">
+    <div style="grid-column:1 / span 4">
+      <p class="sec-no"><b>12</b><i></i>Journal</p>
+      <h2 id="journal-title" class="display-en" style="font-size:clamp(3rem,7vw,6rem); color:var(--deep)">Journal</h2>
+      <p class="mt-s" style="color:var(--ink-soft)">恋愛、結婚、仕事、生き方について。答えを書くより、考えるための問いを置いておく場所です。</p>
+    </div>
+    <ul class="journal-list" style="grid-column:6 / span 7">
+      <li><a href="/journal/reply-night/"><span class="tag">Love</span><span class="t">返信が来ない夜に、自分へ戻るために</span><span class="note">読む</span></a></li>
+      <li><a href="/journal/being-liked/"><span class="tag">Love</span><span class="t">彼に嫌われないことより、大切にしたいこと</span><span class="note">読む</span></a></li>
+      <li><a href="/journal/losing-yourself/"><span class="tag">Self</span><span class="t">恋愛で自分を見失うのは、弱いからではない</span><span class="note">読む</span></a></li>
+      <li><a href="/journal/boundaries/"><span class="tag">Life</span><span class="t">境界線を持つということ</span><span class="note">読む</span></a></li>
+      <li><a href="/journal/love-and-career/"><span class="tag">Work</span><span class="t">恋愛の先にある、私のキャリア</span><span class="note">読む</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 13 FAQ -->
+<section class="chapter on-day" aria-labelledby="faq-title">
+  <div class="wrap grid12">
+    <div style="grid-column:1 / span 4">
+      <p class="sec-no"><b>13</b><i></i>FAQ</p>
+      <h2 id="faq-title" class="display-en" style="font-size:clamp(3rem,7vw,6rem); color:var(--deep)">Questions</h2>
+    </div>
+    <div class="faq paper" style="grid-column:5 / span 8; padding:clamp(24px,4vw,48px)">
+      <details><summary>恋愛の悩みがなくても参加できますか？</summary><div>できます。入り口が恋愛なだけで、扱うのは自分の考え方と選び方です。結婚、仕事、家族のことを考えたい方も歓迎します。</div></details>
+      <details><summary>哲学や心理学の知識は必要ですか？</summary><div>要りません。講義で必要なところだけ紹介します。難しい言葉を覚えるより、自分の言葉で考えることを大切にしています。</div></details>
+      <details><summary>サロンで、自分の恋愛の話をしないといけませんか？</summary><div>しなくても参加できます。問いについての考えを話すだけで十分です。聞いた話を外に出さないことを、参加者全員の約束にしています。</div></details>
+      <details><summary>答えを教えてもらえますか？</summary><div>教えません。代わりに、考えるための問いと、自分では気づきにくい視点を出します。決めるのはあなたです。</div></details>
+      <details><summary>占いやスピリチュアルは使いますか？</summary><div>使いません。月や星はサイトの絵柄です。医療行為や心理療法でもありません。</div></details>
+      <p class="mt-m"><a class="textlink" href="/faq/">ほかのご質問</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 Contact -->
+<section class="closing on-day" aria-labelledby="close-title" style="text-align:left">
+  <div class="wrap">
+    <p class="sec-no"><b>14</b><i></i>Begin</p>
+    <h2 id="close-title" class="display">朝は、ひとつの問いから始まる。</h2>
+    <div class="apply">
+      <div><h3>恋愛フェーズ診断</h3><p>無料・6問・約1分。今いる場所を知る。</p><a class="btn btn--ink" href="/diagnosis/#quiz" rel="noopener">はじめる<span class="arw"></span></a></div>
+      <div><h3>Pale Study</h3><p>動画12本とワークブック。すぐに始められます。</p><span class="soon">受付開始前</span></div>
+      <div><h3>Pale Academy／Private</h3><p>申込フォームのあと、内容を確認してご案内します。</p><span class="soon">受付開始前</span></div>
+      <div><h3>お問い合わせ</h3><p>プログラムについてのご質問はこちらから。</p><a class="btn" href="/contact/">問い合わせる</a></div>
+    </div>
+  </div>
+  <svg class="ripples" viewBox="0 0 900 160" aria-hidden="true"><ellipse cx="450" cy="80" rx="440" ry="70"/><ellipse cx="450" cy="80" rx="440" ry="70"/><ellipse cx="450" cy="80" rx="440" ry="70"/></svg>
 </section>
 </main>
-<footer class="site-footer">
+<footer class="ft">
   <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="./"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Pale Hour</span></a>
-        <p>迷ったとき、自分の言葉で選べるように。</p>
+    <p class="ft__big">Pale Hour</p>
+    <div class="ft__grid">
+      <div>
+        <p style="color:var(--on-night)">彼中心の夜から、私中心の朝へ。</p>
+        <div class="tonight mt-m"><svg id="tonightMoon" data-moon="0.5" aria-hidden="true"></svg><span id="tonightLabel">今夜の月</span></div>
       </div>
       <div>
         <h2>Menu</h2>
         <ul>
-          <li><a href="trial/">ひとつの問いを試す</a></li>
-          <li><a href="themes/">テーマ</a></li>
-          <li><a href="program/">講座と料金</a></li>
-          <li><a href="journal/">Journal</a></li>
-          <li><a href="about/">About</a></li>
-          <li><a href="faq/">FAQ</a></li>
-          <li><a href="contact/">ご相談・お問い合わせ</a></li>
+          <li><a href="/diagnosis/#quiz">恋愛フェーズ診断</a></li>
+          <li><a href="/method/">Method</a></li>
+          <li><a href="/salon/">The Pale Salon</a></li>
+          <li><a href="/programs/">Programs</a></li>
+          <li><a href="/collection/">Collection</a></li>
+          <li><a href="/journal/">Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <ul>
+          <li><a href="/about/">Pale Hourについて</a></li>
+          <li><a href="/faq/">よくあるご質問</a></li>
+          <li><a href="/contact/">ご相談・お問い合わせ</a></li>
+          <li><a href="/privacy/">プライバシーポリシー</a></li>
+          <li><a href="/legal/">特定商取引法に基づく表記</a></li>
         </ul>
       </div>
       <div>
@@ -235,17 +437,12 @@
           <li><a href="https://www.threads.com/@shiromomo_renai_mind" rel="noopener">Threads</a></li>
           <li><a href="https://note.com/shirmo_milan" rel="noopener">note</a></li>
         </ul>
-        <h2 class="mt-m">Policy</h2>
-        <ul>
-          <li><a href="/privacy/">プライバシーポリシー</a></li>
-          <li><a href="/legal/">特定商取引法に基づく表記</a></li>
-        </ul>
       </div>
     </div>
-    <p class="copy">&copy; Pale Hour</p>
+    <div class="ft__copy"><span>&copy; Pale Hour</span><span class="en">a school of thought for women</span></div>
   </div>
 </footer>
-<script src="assets/v2/js/site.js"></script>
+<script src="/assets/v3/js/ph.js?v=1797282249"></script>
 
 </body>
 </html>

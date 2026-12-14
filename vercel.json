@@ -1,5 +1,39 @@
 {
   "functions": {
-    "api/line.js": { "maxDuration": 60 }
-  }
+    "api/line.js": {
+      "maxDuration": 60
+    }
+  },
+  "redirects": [
+    {
+      "source": "/program",
+      "destination": "/programs/",
+      "permanent": false
+    },
+    {
+      "source": "/program/",
+      "destination": "/programs/",
+      "permanent": false
+    },
+    {
+      "source": "/themes/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/themes",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/trial/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/trial",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }
