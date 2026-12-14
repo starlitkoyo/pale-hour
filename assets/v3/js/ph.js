@@ -110,9 +110,20 @@
           ph: R() * 6.28, sp: 0.4 + R() * 1.6, warm: R() < 0.18, big: big });
       }
     }
+    /* 空の明るさは、いま見えている段の文字の配色に合わせる（2026-12-15 読みやすさ）。
+       夜の配色の段（白い文字）では空を暗いまま（〜NIGHT_MAX）にし、最初の朝の段（.on-day）が
+       画面に入ってくるあいだに夜明けへ進め、朝の段では明るい空（DAY_MIN〜1）にする。 */
+    var NIGHT_MAX = 0.24, DAY_MIN = 0.8;
     function computeTarget() {
-      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      target = base + span * clamp(window.scrollY / max, 0, 1);
+      var vh = window.innerHeight, y = window.scrollY;
+      var max = Math.max(1, document.documentElement.scrollHeight - vh);
+      var day = document.querySelector("main .on-day");
+      if (!day) { target = Math.min(NIGHT_MAX, base + span * clamp(y / max, 0, 1)); return; }
+      var top = day.getBoundingClientRect().top + y;          // 朝の段の、ページ上の位置
+      var start = Math.max(1, top - vh * 0.55), end = Math.max(start + 1, top - vh * 0.15);
+      if (y <= start) target = base + (NIGHT_MAX - base) * clamp(y / start, 0, 1);
+      else if (y <= end) target = NIGHT_MAX + (DAY_MIN - NIGHT_MAX) * (y - start) / (end - start);
+      else target = DAY_MIN + (1 - DAY_MIN) * clamp((y - end) / Math.max(1, max - end), 0, 1);
     }
     function paint(now) {
       var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now; tAcc += dt;

@@ -9,7 +9,7 @@
   --night:#070B16; --deep:#0E1A30; --indigo:#263A57; --blue:#3E5575;
   --pale:#DCEAF3; --mist:#EDF3F7; --ivory:#F6F3EC; --paper:#FBF9F4;
   --ink:#1E2838; --ink-soft:#4D5868; --gold:#C9B48A; --rose:#E7CFC6;
-  --on-night:#EAF0F7; --on-night-soft:#B9C7D6;
+  --on-night:#EAF0F7; --on-night-soft:#C9D5E2;
   --hair-n:rgba(234,240,247,.18); --hair-d:rgba(30,40,56,.16);
   --serif-en:"Cormorant Garamond", Georgia, "Times New Roman", serif;
   --serif:"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%; scroll-padding-top:calc(var(--header-h) + 16px)}
-body{margin:0; background:var(--night); color:var(--on-night); font-family:var(--body); font-weight:300;
+body{margin:0; background:var(--night); color:var(--on-night); font-family:var(--body); font-weight:400;
   font-size:clamp(15px, .35vw + 13.8px, 17px); line-height:2; letter-spacing:.05em;
   -webkit-font-smoothing:antialiased; word-break:auto-phrase; overflow-x:hidden}
 h1,h2,h3,h4{margin:0; font-family:var(--serif); font-weight:500; line-height:1.45; letter-spacing:.04em; word-break:auto-phrase}
@@ -501,7 +501,7 @@ body[data-font="b"] h1, body[data-font="b"] h2, body[data-font="b"] h3, body[dat
 .book3d__cover::after{content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 55%); transform:translateX(-120%); opacity:.8; transition:transform 1.8s var(--ease)}
 .book3d:hover .book3d__cover::after{transform:translateX(120%)}
 .book3d__spine{position:absolute; top:0; bottom:0; left:0; width:26px; transform-origin:left; transform:rotateY(90deg) translateX(-26px); background:linear-gradient(90deg,#8FA8C0,#B7CADB); border-radius:2px 0 0 2px}
-.foil{background:linear-gradient(100deg,#8E99A6 0%,#F4F6F8 35%,#A7B1BC 50%,#EEF1F4 70%,#8C97A3 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+.foil{background:linear-gradient(100deg,#8E99A6 0%,#F4F6F8 35%,#A7B1BC 50%,#EEF1F4 70%,#5E6B7A 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
 .book3d__t1{font-family:var(--serif-en); font-size:clamp(1.1rem,2.6vw,1.6rem); letter-spacing:.06em; line-height:1.2}
 .book3d__t2{margin-top:12px; font-family:var(--serif); font-size:.72rem; letter-spacing:.3em}
 .book3d__orn{width:38px; height:38px; margin:18px 0}
@@ -514,8 +514,8 @@ body[data-font="b"] h1, body[data-font="b"] h2, body[data-font="b"] h3, body[dat
 .spread::after{content:""; position:absolute; top:0; bottom:0; left:50%; width:40px; transform:translateX(-50%); background:linear-gradient(90deg,transparent,rgba(0,0,0,.08),transparent); pointer-events:none}
 .bpage{padding:clamp(26px,4vw,56px); color:var(--ink); font-size:.9rem; line-height:2; position:relative}
 .bpage h3{font-family:var(--serif); font-weight:500; font-size:1.2rem; color:var(--deep); margin-bottom:14px}
-.bpage .chap{font-family:var(--serif-en); font-size:.78rem; letter-spacing:.3em; color:#8C97A3; text-transform:uppercase; display:block; margin-bottom:6px}
-.bpage .folio{position:absolute; bottom:18px; font-family:var(--serif-en); font-size:.74rem; color:#8C97A3}
+.bpage .chap{font-family:var(--serif-en); font-size:.78rem; letter-spacing:.3em; color:#5E6B7A; text-transform:uppercase; display:block; margin-bottom:6px}
+.bpage .folio{position:absolute; bottom:18px; font-family:var(--serif-en); font-size:.74rem; color:#5E6B7A}
 .bpage:first-child .folio{left:clamp(26px,4vw,56px)} .bpage:last-child .folio{right:clamp(26px,4vw,56px)}
 .bpage ol{list-style:decimal; padding-left:1.4em}
 .bpage blockquote{margin:14px 0; padding-left:14px; border-left:1px solid #A7B1BC; font-family:var(--serif); color:var(--deep)}
@@ -537,7 +537,7 @@ body[data-font="b"] h1, body[data-font="b"] h2, body[data-font="b"] h3, body[dat
 .lmap td.now{background:rgba(255,255,255,.55)}
 .lmap__rule{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:22px}
 .lmap__rule div{border:1px solid #A7B1BC; padding:12px 14px; font-family:var(--serif); font-size:.86rem; color:var(--deep); background:rgba(255,255,255,.4)}
-.lmap__rule small{display:block; font-family:var(--serif-en); font-size:.7rem; letter-spacing:.24em; color:#8C97A3}
+.lmap__rule small{display:block; font-family:var(--serif-en); font-size:.7rem; letter-spacing:.24em; color:#5E6B7A}
 
 /* 11 Voice */
 .voice{max-width:860px}
@@ -563,3 +563,19 @@ body[data-font="b"] h1, body[data-font="b"] h2, body[data-font="b"] h3, body[dat
 .foil{background:linear-gradient(100deg,#4F5C6A 0%,#9AA6B3 30%,#E9EDF1 45%,#8C98A5 60%,#56636F 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
 .chapter:not(.on-day) .soft, .chapter:not(.on-day) .lede.soft{text-shadow:0 1px 16px rgba(7,11,22,.55)}
 @media (max-width:700px){ .compare thead th{font-size:1.15rem} .paper{padding:24px 20px !important} }
+
+/* 明るい背景の上の金色は濃くする（2026-12-15 読みやすさ） */
+.on-day{--gold:#6F5426}
+.on-day .qotn__theme,.on-day .journal-list .tag,.on-day .qlist li span,.on-day .worries .n,.on-day .price__no,.on-day .phase__no{color:#6F5426}
+.paper{--gold:#6F5426}
+.on-day .sec-no{color:#2C3F5E}
+.on-day .facts b,.on-day b{color:#1E2F4A}
+/* 夜の段の金色を少し明るく・朝の段の小さい見出しに淡い光の縁取り（空が切り替わる途中でも読めるように） */
+:root{--gold:#D8C59A}
+.facts div{color:var(--on-night)}
+.on-day .sec-no,.on-day .facts b,.on-day .qlist li span,.on-day .qlist b{text-shadow:0 0 10px rgba(251,249,244,.95),0 0 2px rgba(251,249,244,.9)}
+
+/* 明るい面の上の灰色の本文を濃く・細すぎる字を1段太く（2026-12-15 読みやすさ） */
+.paper,.lmap,.spread,.on-day,.tier--private{--ink-soft:#36424F}
+.paper :where(p,td,li,dd),.on-day :where(p,li,dd,.soft),.lmap td,.bpage{font-weight:400}
+.paper .kicker,.tier--private .kicker{color:#6F5426}
