@@ -6,6 +6,26 @@
   },
   "redirects": [
     {
+      "source": "/trial/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/themes/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/themes/:a/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/trial/:a/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/program",
       "destination": "/programs/",
       "permanent": false
