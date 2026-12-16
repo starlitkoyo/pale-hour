@@ -582,3 +582,25 @@ body[data-font="b"] h1, body[data-font="b"] h2, body[data-font="b"] h3, body[dat
 /* スマホ確認で直した（2026-12-15）：夜の金色をもう一段明るく・空の切り替わりにかかる小さい文字に光の縁取り */
 :root{--gold:#E4D3AA}
 .qotn__theme,.qotn .en,.qotn__aside,.on-day .qotn__theme{text-shadow:0 0 10px rgba(251,249,244,.95),0 0 2px rgba(251,249,244,.9)}
+
+/* ---- スマホの重なりを直した（2026-12-17）----
+   ヘッダーに backdrop-filter があると、中の position:fixed のメニューが画面ではなくヘッダー（72px）を基準にして縮む。
+   → スマホではぼかしをやめ、ヘッダーの地を不透明に近づける */
+@media (max-width:980px){
+  .hd,.hd.is-day{backdrop-filter:none; -webkit-backdrop-filter:none}
+  .hd{background:rgba(7,11,22,.95)}
+  .hd.is-day{background:rgba(246,243,236,.97)}
+  body.menu-open{overflow:hidden}
+  body.menu-open .hd{background:#070B16; color:var(--on-night); border-bottom-color:transparent}
+  .nav{inset:auto; left:0; right:0; top:calc(var(--header-h) + var(--bar-h,0px)); height:calc(100vh - var(--header-h) - var(--bar-h,0px)); height:calc(100dvh - var(--header-h) - var(--bar-h,0px));
+    justify-content:flex-start; padding:5vh var(--g) 40px; overflow-y:auto; background:#070B16; backdrop-filter:none; -webkit-backdrop-filter:none}
+  .nav a{flex:none}
+}
+@media (max-width:860px){
+  .hero{padding-bottom:84px}
+  .hero__foot .caps{display:none}
+  .phase__no{display:block}
+}
+.facts div{white-space:nowrap}
+/* 本の表紙：箔の光る所で文字が消えていたので、一番明るい所も読める濃さにする（2026-12-17） */
+.book3d .foil{background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#4A5C72; -webkit-text-fill-color:#4A5C72}

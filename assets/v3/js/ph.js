@@ -150,6 +150,8 @@
       }
       /* 月（今夜の月齢・夜明けに薄れて昇る） */
       var ma = 1 - smooth(p, 0.45, 0.8);
+      /* スマホでは月と水面の光が本文の真後ろに来るので、読み始めたら消す */
+      if (W < 760) ma *= 1 - smooth(window.scrollY, 0, H * 0.35);
       if (ma > 0.01) {
         var mr = clamp(W * 0.018, 12, 22), mx = W * (W < 760 ? 0.86 : 0.9), my = Math.max(140, HZ * 0.22) - p * 60;
         var halo = g.createRadialGradient(mx, my, mr, mx, my, mr * 7);
@@ -433,16 +435,18 @@
   /* ---------- メニュー ---------- */
   var btn = document.querySelector(".menu-btn"), nav = document.getElementById("nav");
   if (btn && nav) {
-    btn.addEventListener("click", function () {
-      var open = nav.classList.toggle("is-open");
+    var setMenu = function (open) {
+      nav.classList.toggle("is-open", open);
+      body.classList.toggle("menu-open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.textContent = open ? "Close" : "Menu";
-    });
+    };
+    btn.addEventListener("click", function () { setMenu(!nav.classList.contains("is-open")); });
+    nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("is-open")) {
-        nav.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); btn.textContent = "Menu"; btn.focus();
-      }
+      if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); btn.focus(); }
     });
+    window.addEventListener("resize", function () { if (window.innerWidth > 980) setMenu(false); });
   }
 
   /* ---------- お問い合わせ（プレビューでは送信しない） ---------- */
