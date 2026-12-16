@@ -604,3 +604,13 @@ body[data-font="b"] h1, body[data-font="b"] h2, body[data-font="b"] h3, body[dat
 .facts div{white-space:nowrap}
 /* 本の表紙：箔の光る所で文字が消えていたので、一番明るい所も読める濃さにする（2026-12-17） */
 .book3d .foil{background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#4A5C72; -webkit-text-fill-color:#4A5C72}
+
+/* 2026-12-17 修正案の反映：無料エリア・中心のプログラムの目印 */
+.free{display:grid; grid-template-columns:auto 1fr 1fr; gap:10px 40px; align-items:baseline; margin-top:28px}
+.free__t{font-size:.86rem; color:var(--on-night-soft)}
+.free a{display:block; padding:14px 0; border-top:1px solid rgba(255,255,255,.28); color:#fff}
+.free b{display:block; font-family:var(--serif); font-weight:500; font-size:1.1rem}
+.free span{font-size:.86rem; color:var(--on-night)}
+@media (max-width:860px){ .free{grid-template-columns:1fr; gap:0} .free__t{margin-bottom:10px} }
+.tier__tag{display:inline-block; margin-bottom:14px; padding:5px 12px; background:var(--deep); color:#fff; font-size:.78rem; letter-spacing:.06em}
+.tier__when{display:block; margin-top:10px; font-size:.82rem; color:var(--ink-soft)}

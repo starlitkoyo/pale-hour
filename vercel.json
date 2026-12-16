@@ -69,6 +69,21 @@
       "source": "/course/:path*",
       "destination": "/programs/",
       "permanent": false
+    },
+    {
+      "source": "/salon",
+      "destination": "/dialogue/",
+      "permanent": false
+    },
+    {
+      "source": "/salon/",
+      "destination": "/dialogue/",
+      "permanent": false
+    },
+    {
+      "source": "/salon/:path*",
+      "destination": "/dialogue/",
+      "permanent": false
     }
   ]
 }
