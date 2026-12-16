@@ -54,6 +54,21 @@
       "source": "/trial",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/course",
+      "destination": "/programs/",
+      "permanent": false
+    },
+    {
+      "source": "/course/",
+      "destination": "/programs/",
+      "permanent": false
+    },
+    {
+      "source": "/course/:path*",
+      "destination": "/programs/",
+      "permanent": false
     }
   ]
 }
