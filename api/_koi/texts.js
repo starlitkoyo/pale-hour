@@ -151,6 +151,16 @@ https://pale-hour.com/programs/
 いま決めたいことがある方は、個別相談（60分・10,000円）で、しろもも本人がお話を聞きます。
 https://pale-hour.com/api/go`,
   ],
+  プログラム: [
+    `Pale Hourのプログラムは、いま準備中です。受付開始日はまだ決まっていません。
+
+・Pale Study（ひとりで学ぶ）
+・Pale Academy（4〜6名の対話で学ぶ・中心のプログラム）
+・Pale Private（人生の計画を個別に形にする）
+
+内容はこちらで見られます。
+https://pale-hour.com/programs/`,
+  ],
   診断: [
     `人生の現在地診断（無料・10問・約2分）はこちらです。結果は、その場で全部読めます。
 https://pale-hour.com/diagnosis/
