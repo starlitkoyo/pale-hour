@@ -3,7 +3,7 @@
 //   LINE_CHANNEL_SECRET        … LINE Developers のチャネルシークレット
 //   LINE_CHANNEL_ACCESS_TOKEN  … LINE Developers のチャネルアクセストークン（長期）
 //   ANTHROPIC_API_KEY          … Claude の API キー
-//   KV_REST_API_URL / KV_REST_API_TOKEN（または UPSTASH_REDIS_REST_URL / _TOKEN）… 会話の記憶と1日の回数制限
+//   KOI_KV_REST_API_URL / KOI_KV_REST_API_TOKEN（無ければ KV_REST_API_URL / _TOKEN・UPSTASH_REDIS_REST_URL / _TOKEN）… 会話の記憶と1日の回数制限
 // 任意
 //   KOI_MODEL（既定 claude-opus-5-5）／KOI_EFFORT（既定 low）／KOI_DAILY_LIMIT（既定 15）
 
@@ -11,7 +11,7 @@ import crypto from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import { waitUntil } from "@vercel/functions";
 import { SYSTEM_PROMPT } from "./_koi/prompt.js";
-import { store, todayJst, countStat, isAdmin, statsReport } from "./_koi/stats.js";
+import { store, todayJst, countStat, isAdmin, statsReport, storeStatus } from "./_koi/stats.js";
 import {
   GREETING, PHASE_RESULTS, PHASE_ALIASES, MENU_REPLIES, RESET_REPLY, LIMIT_REPLY,
   TOO_LONG_REPLY, NON_TEXT_REPLY, REFUSAL_REPLY, ERROR_REPLY,
@@ -28,7 +28,10 @@ const FALLBACK_MODELS = /^claude-(opus|fable|sonnet)-/; // Haiku は server-side
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY?.trim(), timeout: 50_000, maxRetries: 1 });
 
-export function GET() {
+export async function GET(request) {
+  if (new URL(request.url, "https://pale-hour.com").searchParams.has("check")) {
+    return new Response(`line ok / store ${await storeStatus()}`);
+  }
   return new Response("ok");
 }
 

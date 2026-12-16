@@ -2,8 +2,8 @@
 // Upstash の Data Browser で koi:stat:* を見ると日別の数が分かる。
 import { Redis } from "@upstash/redis";
 
-const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const url = process.env.KOI_KV_REST_API_URL || process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+const token = process.env.KOI_KV_REST_API_TOKEN || process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 export const redis = url && token ? new Redis({ url, token, retry: { retries: 1, backoff: () => 200 } }) : null;
 
 // 会話の記憶と回数の置き場所。Upstash につながらないときも返事を止めないように、
@@ -96,4 +96,16 @@ export async function statsReport(days = 7) {
   });
   lines.push("", "申し込んだ数は、Googleフォームの「回答」で見てください。");
   return [lines.join(String.fromCharCode(10))];
+}
+
+// 動いているかの確認用（/api/line?check=1）。中身や鍵は返さない
+export async function storeStatus() {
+  if (!redis) return "none";
+  try {
+    await redis.ping();
+    return "ok";
+  } catch (err) {
+    console.error("store check", err);
+    return "down";
+  }
 }
