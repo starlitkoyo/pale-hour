@@ -614,3 +614,9 @@ body[data-font="b"] h1, body[data-font="b"] h2, body[data-font="b"] h3, body[dat
 @media (max-width:860px){ .free{grid-template-columns:1fr; gap:0} .free__t{margin-bottom:10px} }
 .tier__tag{display:inline-block; margin-bottom:14px; padding:5px 12px; background:var(--deep); color:#fff; font-size:.78rem; letter-spacing:.06em}
 .tier__when{display:block; margin-top:10px; font-size:.82rem; color:var(--ink-soft)}
+
+/* 2026-12-17 メインコピー変更：旧コピーは恋愛のテーマの見出しに */
+.love-copy{margin:0; font-family:var(--serif); font-weight:500; font-size:clamp(2.1rem,6.4vw,5.6rem); line-height:1.28; letter-spacing:.02em}
+.love-sub{margin-top:22px; font-size:clamp(1.1rem,2vw,1.5rem); color:var(--on-night)}
+.reveal-line:nth-child(3) > span{animation-delay:.36s}
+@media (max-width:860px){ .hero h1{font-size:min(2rem,8.2vw)} }
