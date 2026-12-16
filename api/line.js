@@ -11,7 +11,7 @@ import crypto from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import { waitUntil } from "@vercel/functions";
 import { SYSTEM_PROMPT } from "./_koi/prompt.js";
-import { redis, todayJst, countStat, isAdmin, statsReport } from "./_koi/stats.js";
+import { store, todayJst, countStat, isAdmin, statsReport } from "./_koi/stats.js";
 import {
   GREETING, PHASE_RESULTS, PHASE_ALIASES, MENU_REPLIES, RESET_REPLY, LIMIT_REPLY,
   TOO_LONG_REPLY, NON_TEXT_REPLY, REFUSAL_REPLY, ERROR_REPLY,
@@ -89,19 +89,19 @@ async function handleEvent(event) {
   }
 
   if (text === "リセット") {
-    if (redis) await redis.del(historyKey(userId));
+    await store.del(historyKey(userId));
     return reply(event, userId, RESET_REPLY);
   }
 
   if (text.length > MAX_INPUT_CHARS) return reply(event, userId, TOO_LONG_REPLY);
 
-  if (redis && (await countToday(userId)) > DAILY_LIMIT) {
+  if ((await countToday(userId)) > DAILY_LIMIT) {
     return reply(event, userId, LIMIT_REPLY.map(fillLimit));
   }
 
   await startLoading(userId);
 
-  const history = redis ? ((await redis.get(historyKey(userId))) ?? []) : [];
+  const history = (await store.get(historyKey(userId))) ?? [];
   let messages = [...history, { role: "user", content: text }];
 
   let response;
@@ -134,12 +134,12 @@ async function handleEvent(event) {
     .trim();
   if (!answer) return reply(event, userId, ERROR_REPLY);
 
-  if (redis) {
+  {
     // 返ってきた content は（thinking ブロックも含めて）そのまま保存して次の回に渡す。
     // 古い会話は先頭から2件ずつ（user＋assistant）落とす。途中を消すと thinking の検証で400になる。
     const next = [...messages, { role: "assistant", content: response.content }];
     while (next.length > MAX_HISTORY_MESSAGES) next.splice(0, 2);
-    await redis.set(historyKey(userId), next, { ex: HISTORY_TTL_SEC });
+    await store.set(historyKey(userId), next, { ex: HISTORY_TTL_SEC });
   }
 
   if (answer.includes("pale-hour.com/api/go")) await countStat("bridge");
@@ -193,9 +193,7 @@ function historyKey(userId) {
 
 async function countToday(userId) {
   const key = `koi:count:${userId}:${todayJst()}`;
-  const n = await redis.incr(key);
-  if (n === 1) await redis.expire(key, 60 * 60 * 48);
-  return n;
+  return store.incrDaily(key);
 }
 
 // LINE の1吹き出しは5,000字まで。念のため1,500字ごとに区切り、5吹き出しまで

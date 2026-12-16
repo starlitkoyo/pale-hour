@@ -4,7 +4,47 @@ import { Redis } from "@upstash/redis";
 
 const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-export const redis = url && token ? new Redis({ url, token }) : null;
+export const redis = url && token ? new Redis({ url, token, retry: { retries: 1, backoff: () => 200 } }) : null;
+
+// 会話の記憶と回数の置き場所。Upstash につながらないときも返事を止めないように、
+// その間だけサーバーのメモリに置く（再起動で消える・回数の制限もおおよそになる）。
+const local = new Map();
+let downUntil = 0;
+
+async function withStore(name, remote, fallback) {
+  if (redis && Date.now() > downUntil) {
+    try {
+      return await remote();
+    } catch (err) {
+      downUntil = Date.now() + 60_000;
+      console.error("store down, using memory", name, err);
+    }
+  }
+  return fallback();
+}
+
+export const store = {
+  get: (key) => withStore("get", () => redis.get(key), () => local.get(key) ?? null),
+  set: (key, value, opts) =>
+    withStore("set", () => redis.set(key, value, opts), () => {
+      if (local.size > 500) local.delete(local.keys().next().value);
+      local.set(key, value);
+    }),
+  del: (key) => {
+    local.delete(key);
+    return withStore("del", () => redis.del(key), () => {});
+  },
+  incrDaily: (key) =>
+    withStore("incr", async () => {
+      const n = await redis.incr(key);
+      if (n === 1) await redis.expire(key, 60 * 60 * 48);
+      return n;
+    }, () => {
+      const n = (local.get(key) ?? 0) + 1;
+      local.set(key, n);
+      return n;
+    }),
+};
 
 export function todayJst() {
   return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -12,10 +52,11 @@ export function todayJst() {
 
 export async function countStat(name) {
   console.log("stat", name);
-  if (!redis) return;
+  if (!redis || Date.now() < downUntil) return;
   try {
     await redis.incr(`koi:stat:${name}:${todayJst()}`);
   } catch (err) {
+    downUntil = Date.now() + 60_000;
     console.error("stat", err);
   }
 }
