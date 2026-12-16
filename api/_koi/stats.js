@@ -29,7 +29,6 @@ export function isAdmin(userId) {
 
 const NAMES = [
   ["bridge", "恋AIが個別相談を案内した"],
-  ["bridge_limit", "1日の上限で案内した"],
   ["menu", "メニューの個別相談を押した"],
   ["click", "申込リンクを開いた"],
 ];
@@ -47,9 +46,9 @@ export async function statsReport(days = 7) {
   const totals = NAMES.map((_, ni) => dates.reduce((a, _, di) => a + get(ni, di), 0));
   const lines = [`恋AIの数（直近${days}日の合計）`, ""];
   NAMES.forEach(([, label], ni) => lines.push(`${label}：${totals[ni]}`));
-  const shown = totals[0] + totals[1] + totals[2];
-  lines.push("", `案内を見た数 ${shown} のうち、申込リンクを開いたのは ${totals[3]}`);
-  lines.push("", "日ごと（案内／上限／メニュー／リンク）");
+  const shown = totals[0] + totals[1];
+  lines.push("", `案内を見た数 ${shown} のうち、申込リンクを開いたのは ${totals[2]}`);
+  lines.push("", "日ごと（案内／メニュー／リンク）");
   dates.forEach((d, di) => {
     const row = NAMES.map((_, ni) => get(ni, di));
     if (row.some((v) => v)) lines.push(`${d.slice(5).replace("-", "/")}　${row.join("／")}`);

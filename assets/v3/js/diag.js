@@ -169,8 +169,8 @@
     root.append(a, b, c, d);
 
     var l = el("div", "dr__line");
-    l.append(el("p", null, "もう少し考えたいときは、LINEの「恋AI」に今の状況を送れます。無料で、返事をするのはAIです。最初に「" + t.name + "」と送ると、このテーマから話せます。"));
-    var la = link("LINEで恋AIに話してみる", "https://lin.ee/Tr6jRUn", "btn"); la.target = "_blank"; la.rel = "noopener";
+    l.append(el("p", null, "いま決められずにいることがあれば、相談用のLINE「恋AI」に、今の状況をそのまま送れます。無料で、返事をするのはAIです。"));
+    var la = link("LINEで恋AIに相談する", "https://lin.ee/Tr6jRUn", "btn"); la.target = "_blank"; la.rel = "noopener";
     la.addEventListener("click", function () { ev("line_register", { event_category: "CV", event_label: "LINE", diagnosis_type: t.name }); });
     var re = el("button", "dq__back", "もう一度、最初から答える"); re.type = "button";
     re.addEventListener("click", function () { ans = []; picked = []; step = 0; tie = want = null; showQ(true); });

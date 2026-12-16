@@ -96,7 +96,6 @@ async function handleEvent(event) {
   if (text.length > MAX_INPUT_CHARS) return reply(event, userId, TOO_LONG_REPLY);
 
   if (redis && (await countToday(userId)) > DAILY_LIMIT) {
-    await countStat("bridge_limit");
     return reply(event, userId, LIMIT_REPLY.map(fillLimit));
   }
 
