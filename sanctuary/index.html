@@ -56,7 +56,7 @@ function blk(b){let h=`<section class="blk"><h2>${e(b.h)}</h2>`;if(b.name)h+=`<s
  if(b.check)h+=`<div class="chk">${b.check.map(x=>`<label><input type="checkbox"><span>${e(x)}</span></label>`).join('')}</div>`;
  if(b.defs)h+=`<dl class="defs">${b.defs.map(x=>`<div><dt>${e(x[0])}</dt><dd>${e(x[1])}</dd></div>`).join('')}</dl>`;
  if(b.map)h+=`<p class="hint">横に動かすと、10年後まで見られます。</p><div class="scroll" tabindex="0" role="region" aria-label="人生戦略マップ"><table><thead><tr><th></th>${b.map.cols.map(c=>`<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${b.map.rows.map(r=>`<tr><th>${e(r[0])}</th>${r.slice(1).map(c=>`<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
- if(b.book)h+=`<a class="dl" href="book.pdf" download="The-Philosophy-Book.pdf">PDFを保存する${D.sample?'（見本）':''}</a>`;return h+'</section>'}
+ if(b.book)h+=`<a class="dl" href="${location.pathname.replace(/\/(index\.html)?$/,'')}/book.pdf" download="The-Philosophy-Book.pdf">PDFを保存する${D.sample?'（見本）':''}</a>`;return h+'</section>'}
 function home(){return `<div class="lm"><section class="hero">${moon(.5)}<h1>The Pale Sanctuary</h1><p>自分の人生に立ち返るための、私だけの場所。</p><p class="mine">${e(D.sentence)}</p><p class="by">${e(D.date)}に、${e(D.name)}が決めたこと</p></section>
 <section class="doors"><h2>今日は、どうしてここに来た？</h2><div>${D.doors.map(d=>`<button type="button" data-go="${d[1]}">${e(d[0])}</button>`).join('')}</div></section>
 <nav class="rooms" aria-label="8つの部屋">${D.rooms.map(r=>`<button type="button" data-go="${r.id}">${moon(r.moon)}<span><b>${e(r.en)}</b><small>${e(r.ja)}</small></span><i aria-hidden="true">→</i></button>`).join('')}</nav></div>`}
